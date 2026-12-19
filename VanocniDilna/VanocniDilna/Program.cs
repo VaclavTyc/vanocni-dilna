@@ -12,6 +12,10 @@ class Program
         LoadPresents(_presents);
         ReturnPresents(_presents);
         ReturnNumPresents(_presents);
+        Console.WriteLine("Press Enter to continue...");
+        while (Console.ReadKey(true).Key != ConsoleKey.Enter)
+        {}
+        PaintChristmasTree();
     }
     static void LoadPresents(List<Present> wishes)
     {
@@ -53,6 +57,29 @@ class Program
             count++;
         }
         Console.WriteLine($"Present count: {count}");
-        Console.ReadKey();
+    }
+    
+    static void PaintChristmasTree()
+    {
+        Console.Write("Enter height of the christmas tree:");
+        int treeHeight = int.Parse(Console.ReadLine());
+        if (treeHeight < 2)
+        {
+            Console.WriteLine("Tree height must be at least 2");
+            return;
+        }
+        
+        for (int i = 0; i < treeHeight; i++)
+        {
+            string spaces = new string(' ', treeHeight - i - 1);
+            string stars = new string('*', 2 * i + 1);
+            Console.WriteLine(spaces + stars);
+        }
+        
+        for (int i = 0; i < treeHeight/3; i++)
+        {
+            string trunkSpaces = new string(' ', treeHeight - 1);
+            Console.WriteLine(trunkSpaces + "|");
+        }
     }
 }
