@@ -34,12 +34,15 @@ class Program
     static void ReturnPresents(List<Present> presents)
     {
         int number = 1;
+        double priceCombined = 0;
         Console.WriteLine("List of presents:");
         foreach (Present p in presents)
         {
             Console.WriteLine($"{number}. {p}{Environment.NewLine}");
             number++;
+            priceCombined += p.Price;
         }
+        Console.WriteLine($"Price of all presents combined: {priceCombined}");
     }
 
     static void ReturnNumPresents(List<Present> presents)
