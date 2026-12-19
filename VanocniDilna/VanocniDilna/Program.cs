@@ -8,38 +8,44 @@ class Program
     {
         Console.OutputEncoding = System.Text.Encoding.UTF8;
         Console.WriteLine("Merry christmas!");
-        List<string> _presents = new List<string>();
+        List<Present> _presents = new List<Present>();
         LoadPresents(_presents);
         ReturnPresents(_presents);
         ReturnNumPresents(_presents);
     }
-    static void LoadPresents(List<string> wishes)
+    static void LoadPresents(List<Present> wishes)
     {
-        string wish = "";
+        string wishName;
+        double wishPrice;
         do
         {
             Console.WriteLine("What do you wish for?");
-            wish = Console.ReadLine();
-            if(wish != "")
-               wishes.Add(wish);
-        } while (wish != "");
+            wishName = Console.ReadLine().Trim().ToLower();
+            if(wishName != "")
+            {
+                Console.WriteLine("What much it costs?");
+                wishPrice = double.Parse(Console.ReadLine());
+                Present wish = new Present(wishName, wishPrice);
+                wishes.Add(wish);
+            }
+        } while (wishName != "");
     }
 
-    static void ReturnPresents(List<string> presents)
+    static void ReturnPresents(List<Present> presents)
     {
         int number = 1;
         Console.WriteLine("List of presents:");
-        foreach (string p in presents)
+        foreach (Present p in presents)
         {
             Console.WriteLine($"{number}. {p}{Environment.NewLine}");
             number++;
         }
     }
 
-    static void ReturnNumPresents(List<string> presents)
+    static void ReturnNumPresents(List<Present> presents)
     {
         int count = 0;
-        foreach (string pr in presents)
+        foreach (Present pr in presents)
         {
             count++;
         }
